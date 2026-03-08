@@ -1,0 +1,21 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": "max dev",
+    "build": "max build",
+    "setup": "max setup",
+    "start": "npm run dev"
+  },
+  "dependencies": {
+    "@umijs/max": "^4",
+    "antd-style": "^3",
+    "d3": "^7",
+    "react-markdown": "^9",
+    "rehype-highlight": "^7",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/d3": "^7",
+    "typescript": "~5.0"
+  }
+}

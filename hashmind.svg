@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- Dark Hexagon Definition -->
+    <!-- Pointy-topped hexagon, carefully scaled to leave a subtle gap between grid cells -->
+    <polygon id="hexDark" points="0,-56.5 48.93,-28.25 48.93,28.25 0,56.5 -48.93,28.25 -48.93,-28.25"
+             fill="#232323" stroke="#4E4E4E" stroke-width="2" stroke-linejoin="round"/>
+    
+    <!-- Green Hexagon Definition -->
+    <polygon id="hexGreen" points="0,-56.5 48.93,-28.25 48.93,28.25 0,56.5 -48.93,28.25 -48.93,-28.25"
+             fill="#33F92A"/>
+  </defs>
+
+  <!-- Pure Black Background -->
+  <rect width="100%" height="100%" fill="#000000"/>
+
+  <!-- Background Layer: Subtle Dark Grey Honeycomb Grid -->
+  <g id="dark-hexagons">
+    <!-- Top-most -->
+    <use href="#hexDark" x="374.02" y="310"/>
+    <!-- Middle Left -->
+    <use href="#hexDark" x="322.06" y="400"/>
+    <!-- Middle Right -->
+    <use href="#hexDark" x="425.98" y="400"/>
+    <!-- Bottom Left -->
+    <use href="#hexDark" x="270.10" y="490"/>
+    <!-- Bottom Middle -->
+    <use href="#hexDark" x="374.02" y="490"/>
+  </g>
+
+  <!-- Green Layer: Interconnected Hexagons Symbolizing Swarm Intelligence (Glow Removed) -->
+  <g id="green-hexagons">
+    <!-- Top Green Hexagon -->
+    <use href="#hexGreen" x="529.90" y="400"/>
+    <!-- Bottom Green Hexagon -->
+    <use href="#hexGreen" x="477.94" y="490"/>
+  </g>
+
+  <!-- Foreground Layer: Solid Synergy Paths and Nodes -->
+  <!-- Uses a slightly deeper pure green to visually pop against the green hexes -->
+  <g id="path-and-nodes" fill="#23E10F" stroke="#23E10F">
+    
+    <!-- The Interconnecting Beam/Path -->
+    <polyline points="374.02,430 477.94,490 529.90,400" 
+              fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- Node 1: Leftmost synergy anchor exactly on the honeycomb intersection -->
+    <circle cx="374.02" cy="430" r="20" stroke="none"/>
+    
+    <!-- Node 2: Bottom agent core -->
+    <circle cx="477.94" cy="490" r="20" stroke="none"/>
+    
+    <!-- Node 3: Top agent core -->
+    <circle cx="529.90" cy="400" r="20" stroke="none"/>
+    
+  </g>
+</svg>

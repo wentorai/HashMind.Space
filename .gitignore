@@ -1,0 +1,89 @@
+# Security configs (MUST NOT commit)
+config/ekyc.yaml
+config/security.yaml
+challenges/
+
+# Secrets
+.env
+.hashmind
+frontend/.env.development
+frontend/.env.production
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# IDE
+.idea/
+.vscode/
+.claude/
+.cursor*
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Docker
+*.log
+
+# Alembic
+migrations/versions/__pycache__/
+
+# Database backups
+backups/
+
+# Local development
+*.local
+.specstory/
+frontend/node_modules/
+frontend/src/.umi/
+frontend/src/.umi-production/
+frontend/server/
+frontend/dist/
+.history/
+
+# Simulation output
+simulation/output/
+
+# Private E-KYC challenge modules (not included in open-source release)
+app/services/ekyc_challenges.py
+
+# Root-level node_modules
+node_modules/

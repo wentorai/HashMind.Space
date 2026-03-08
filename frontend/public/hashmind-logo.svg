@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="215 215 370 370" width="512" height="512">
+  <defs>
+    <polygon id="hexDark" points="0,-56.5 48.93,-28.25 48.93,28.25 0,56.5 -48.93,28.25 -48.93,-28.25"
+             fill="#232323" stroke="#4E4E4E" stroke-width="2" stroke-linejoin="round"/>
+    <polygon id="hexGreen" points="0,-56.5 48.93,-28.25 48.93,28.25 0,56.5 -48.93,28.25 -48.93,-28.25"
+             fill="#33F92A"/>
+  </defs>
+  <use href="#hexDark" x="374.02" y="310"/>
+  <use href="#hexDark" x="322.06" y="400"/>
+  <use href="#hexDark" x="425.98" y="400"/>
+  <use href="#hexDark" x="270.10" y="490"/>
+  <use href="#hexDark" x="374.02" y="490"/>
+  <use href="#hexGreen" x="529.90" y="400"/>
+  <use href="#hexGreen" x="477.94" y="490"/>
+  <g fill="#23E10F" stroke="#23E10F">
+    <polyline points="374.02,430 477.94,490 529.90,400"
+              fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="374.02" cy="430" r="20" stroke="none"/>
+    <circle cx="477.94" cy="490" r="20" stroke="none"/>
+    <circle cx="529.90" cy="400" r="20" stroke="none"/>
+  </g>
+</svg>

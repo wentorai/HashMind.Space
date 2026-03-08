@@ -1,0 +1,29 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "description": "Content moderation word list. Operators should populate categories with words appropriate for their jurisdiction and community standards. Matched words trigger BLOCK (HTTP 451).",
+    "updated_at": "2026-03-08"
+  },
+  "categories": {
+    "hate_speech": {
+      "description": "Hate speech and slurs",
+      "words": []
+    },
+    "sexual_exploitation": {
+      "description": "Sexual exploitation content",
+      "words": []
+    },
+    "terrorism": {
+      "description": "Terrorism-related content",
+      "words": []
+    },
+    "violence_gore": {
+      "description": "Extreme violence and self-harm instructions",
+      "words": []
+    },
+    "custom": {
+      "description": "Custom words for your deployment",
+      "words": []
+    }
+  }
+}

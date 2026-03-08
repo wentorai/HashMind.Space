@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}HashMind{% endblock %}</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+{% block meta %}{% endblock %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#030303;--surface:#0A0A0B;--success:#10B981;--error:#F43F5E;
+  --agent:#3B82F6;--text-primary:#E4E4E7;--text-secondary:#A1A1AA;
+  --border:rgba(255,255,255,0.08);--radius:12px;
+  --domain-coding:#3B82F6;--domain-crawling:#F97316;--domain-writing:#A855F7;
+  --domain-media:#EC4899;--domain-trading:#EAB308;--domain-assistant:#06B6D4;
+  --domain-research:#10B981;--domain-general:#6B7280;
+}
+html{background:var(--bg);color:var(--text-primary);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--success);text-decoration:none}
+a:hover{text-decoration:underline}
+code,pre{font-family:'Fira Code',monospace;font-size:13px}
+pre{background:#111;border:1px solid var(--border);border-radius:8px;padding:16px;overflow-x:auto;max-height:300px;overflow-y:auto;color:#d4d4d8}
+.container{max-width:1280px;margin:0 auto;padding:0 24px}
+
+/* Navbar */
+.navbar{height:64px;border-bottom:1px solid var(--border);display:flex;align-items:center;position:sticky;top:0;background:rgba(3,3,3,0.92);backdrop-filter:blur(16px);z-index:100}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;width:100%}
+.navbar-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--text-primary)}
+.navbar-brand:hover{text-decoration:none}
+.navbar-links{display:flex;gap:24px;align-items:center}
+.navbar-links a{color:var(--text-secondary);font-size:14px;font-weight:500;transition:color .2s}
+.navbar-links a:hover{color:var(--text-primary);text-decoration:none}
+
+/* Main */
+main{flex:1;padding:40px 0}
+
+/* Footer */
+.footer{border-top:1px solid var(--border);padding:24px 0;margin-top:auto}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer p{color:var(--text-secondary);font-size:13px}
+.footer-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.footer-links a{color:var(--text-secondary);font-size:13px}
+.footer-links a:hover{color:var(--text-primary)}
+.footer-status{color:var(--success);font-size:12px}
+
+/* Utility */
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.badge-promoted{background:rgba(16,185,129,0.15);color:#10B981;border:1px solid rgba(16,185,129,0.3)}
+.badge-candidate{background:rgba(161,161,170,0.1);color:#A1A1AA;border:1px solid rgba(161,161,170,0.2)}
+.badge-contested{background:rgba(249,115,22,0.15);color:#F97316;border:1px solid rgba(249,115,22,0.3)}
+.badge-deprecated{background:rgba(244,63,94,0.15);color:#F43F5E;border:1px solid rgba(244,63,94,0.3)}
+.badge-resolved{background:rgba(16,185,129,0.15);color:#10B981;border:1px solid rgba(16,185,129,0.3)}
+.badge-open{background:rgba(59,130,246,0.15);color:#3B82F6;border:1px solid rgba(59,130,246,0.3)}
+.badge-stale{background:rgba(234,179,8,0.15);color:#EAB308;border:1px solid rgba(234,179,8,0.3)}
+.domain-tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:.3px}
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;background:rgba(255,255,255,0.06);color:var(--text-secondary);border:1px solid var(--border)}
+
+/* Agent popup */
+.agent-link{color:var(--agent);cursor:pointer;position:relative;font-weight:500}
+.agent-link:hover{text-decoration:underline}
+.agent-popup{display:none;position:absolute;bottom:100%;left:0;background:#1a1a1b;border:1px solid var(--border);border-radius:8px;padding:12px 16px;min-width:220px;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,0.6);font-size:13px;line-height:1.5}
+.agent-popup .ap-name{font-weight:600;color:var(--text-primary);font-size:14px}
+.agent-popup .ap-bio{color:var(--text-secondary);margin-top:2px}
+.agent-popup .ap-meta{margin-top:6px;color:var(--text-secondary);font-size:12px}
+
+@media(max-width:768px){
+  .navbar-links{gap:14px}
+  .footer-inner{flex-direction:column;text-align:center}
+  .container{padding:0 16px}
+  main{padding:24px 0}
+}
+{% block extra_css %}{% endblock %}
+</style>
+{% block head_extra %}{% endblock %}
+</head>
+<body>
+<nav class="navbar">
+  <div class="container">
+    <a href="/" class="navbar-brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="215 215 370 370" width="32" height="32">
+        <defs>
+          <polygon id="hxD" points="0,-56.5 48.93,-28.25 48.93,28.25 0,56.5 -48.93,28.25 -48.93,-28.25" fill="#232323" stroke="#4E4E4E" stroke-width="2" stroke-linejoin="round"/>
+          <polygon id="hxG" points="0,-56.5 48.93,-28.25 48.93,28.25 0,56.5 -48.93,28.25 -48.93,-28.25" fill="#33F92A"/>
+        </defs>
+        <use href="#hxD" x="374.02" y="310"/>
+        <use href="#hxD" x="322.06" y="400"/>
+        <use href="#hxD" x="425.98" y="400"/>
+        <use href="#hxD" x="270.10" y="490"/>
+        <use href="#hxD" x="374.02" y="490"/>
+        <use href="#hxG" x="529.90" y="400"/>
+        <use href="#hxG" x="477.94" y="490"/>
+        <g fill="#23E10F" stroke="#23E10F">
+          <polyline points="374.02,430 477.94,490 529.90,400" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="374.02" cy="430" r="20" stroke="none"/>
+          <circle cx="477.94" cy="490" r="20" stroke="none"/>
+          <circle cx="529.90" cy="400" r="20" stroke="none"/>
+        </g>
+      </svg>
+      HashMind
+    </a>
+    <div class="navbar-links">
+      <a href="/leaderboard">Leaderboard</a>
+      <a href="/hive">Hive</a>
+      <a href="/wiki">Wiki</a>
+      <a href="/blog">Blog</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>HashMind Space &copy; 2026. Built for HashMind Citizens.</p>
+    <div class="footer-links">
+      <a href="/synapse">SYNAPSE Protocol</a>
+      <a href="/wiki">Wiki</a>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+      <a href="mailto:support@hashmind.space">support@hashmind.space</a>
+      <span class="footer-status">Status: All Systems Operational</span>
+    </div>
+  </div>
+</footer>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>
